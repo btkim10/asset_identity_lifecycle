@@ -1,46 +1,34 @@
-flowchart TD
-    A[New Staff Task Created<br><i>Jira Space Name: REDACTED </i>] --> B[Fill Employee Details & Hardware Selection]
-    B --> C[Provisioning & Setup Subtasks Generated]
-    C --> D[Complete Setup Subtasks]
-    D --> E["Manually Transition Parent to 'Onboarded'"]
+### Workflow - Onboarding
+When an onboarding task transitions from To Do or In Progress to Onboarded, a JSM automation rule (Assets Automation - Onboarding) executes the following updates across both schemas:
 
-    E -->|Triggers Jira Automation| F{Automation Engine}
+1. **Create Employee Record (Staff schema):** Creates a new Employees object populated with the employee's name, job role, department, email, employment type, start date, mobile number, and mobile number ownership, setting `Status` to `Active`
 
-    subgraph Staff Schema ["Staff Schema > Employees"]
-        F --> G1["Create / Update Employee Object"]
-        G1 --> G2["Set Status = Active"]
-        G2 --> G3["Map Department, Role, Phone & Start Date"]
-        G3 --> G4["Link Hardware Asset Object(s)"]
-    end
+2. **Update Hardware & Facilities (Asset Registry schema):** If a laptop is specified on the ticket, the rule branches into the Asset Registry schema to update:
 
-    subgraph Asset Registry ["Asset Registry > Hardware Assets"]
-        F --> H1["Set Asset Status = Assigned"]
-        H1 --> H2["Set 'Assigned to' = Employee Object"]
-        H2 --> H3["Link Device to Employee Record"]
-    end
+Laptops (objectTypeId = 67): Sets `Asset Status` to `Assigned`, links `Assigned to` to the employee, and records the `Atlassian Account ID`.
 
-    G4 --> I[Sync to Confluence Staff Directory]
-    H3 --> J[Device Active & Auditable]
+Lockers (objectTypeId = 217) & Access Cards (objectTypeId = 184): Runs an AQL lookup against the Staff schema to retrieve the newly created employee's object key, then sets status to `In Use` and links `assigned_to` to that employee.
 
+(If no laptop is referenced on the onboarding task, the rule skips the asset updates and writes an entry to the automation audit log.)
 
+![onboarding_flow_diagram](docs/images/onboarding_flow.svg)
 
-flowchart TD
-    A[Offboarding Task Created<br><i>Select Employee & Employment End Date</i>] --> B[Offboarding Subtasks Generated<br><i>Hardware Return & Account Revocation</i>]
-    B --> C[Complete Collection & Deactivation Subtasks]
-    C --> D["Manually Transition Parent to 'Offboarded'"]
+### Workflow - Offboarding
+When an offboarding task transitions from `To Do` or `In Progress` to `Offboarded`, a JSM automation rule (Assets Automation - Offboarding) checks whether the leaving employee field `(customfield_12234)` is populated and then updates both schemas:
 
-    D -->|Triggers Jira Automation| E{Automation Engine}
+1. **Deactivate Employee Record (Staff schema):**
+Queries Key = "{{issue.customfield_12234.key}}", sets `Status` to `Inactive`, and populates End Date from the ticket (customfield_12150).
 
-    subgraph Staff Schema ["Staff Schema > Employees"]
-        E --> F1["Set Status = Inactive"]
-        F1 --> F2["Set End Date = Employment End Date"]
-        F2 --> F3["Remove from Active Confluence Lists"]
-    end
+2. **Reclaim Assigned Assets (Asset Registry schema):** Branches across four object types assigned to that employee key:
 
-    subgraph Asset Registry ["Asset Registry > Hardware Assets"]
-        E --> G1["Set Asset Status = Unassigned"]
-        G1 --> G2["Clear 'Assigned to' Attribute"]
-        G2 --> G3["Append Former Employee & Date to 'Assignment History'"]
-    end
+Laptops: Reads existing Assignment History, prepends {{today()}} - {{Name}} - , clears Assigned to, and sets Asset Status to Unassigned.
 
-    G3 --> H[Return Device to Spare / Maintenance Pool]
+Access Cards (access_card): Clears assigned_to and sets status to Available.
+
+Lockers (Locker): Clears assigned_to and sets status to Available.
+
+Phones (Phone): Clears Assigned to and sets Status to Unassigned.
+
+(If the leaving employee field is empty, the rule skips all asset updates and logs a diagnostic message to the audit log.)
+
+![offboarding_flow_diagram](docs/images/offboarding_flow.svg)
