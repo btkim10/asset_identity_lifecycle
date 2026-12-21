@@ -11,30 +11,7 @@ Lockers (objectTypeId = 217) & Access Cards (objectTypeId = 184): Runs an AQL lo
 
 (If no laptop is referenced on the onboarding task, the rule skips the asset updates and writes an entry to the automation audit log.)
 
-```mermaid
-flowchart TD
-    A["New Staff Task Created<br/><i>Jira Space: REDACTED</i>"] --> B["Fill Employee Details & Hardware Selection"]
-    B -->|"Upstream Jira Automation"| C["Provisioning & Setup Subtasks Generated"]
-    C --> D["Complete Setup Subtasks"]
-    D --> E["Transition Parent to 'Onboarded'"]
-
-    E -->|"Triggers Assets Automation - Onboarding"| F{"JSM Automation Engine"}
-
-    subgraph StaffSchema ["Staff Schema > Employees"]
-        F --> G1["Create Employee Object"]
-        G1 --> G2["Set Status = Active"]
-        G2 --> G3["Map Role, Department, Email,<br/>Employment Type, Start Date & Mobile"]
-    end
-
-    subgraph AssetRegistry ["Asset Registry Schema"]
-        F --> H1["Laptops: Set Asset Status = Assigned,<br/>Assigned to = Employee & Account ID"]
-        H1 --> H2["AQL Lookup: Retrieve New Employee Key"]
-        H2 --> H3["Locker & Access Card:<br/>Set assigned_to = Key & status = In Use"]
-    end
-
-    G3 --> I["Confluence Staff Contacts<br/>& Assets Registry Updated"]
-    H3 --> J["Assets Active & Auditable"]
-```
+![onboarding_flow_diagram](docs/images/onboarding_flow.svg)
 
 ### Workflow - Offboarding
 When an offboarding task transitions from `To Do` or `In Progress` to `Offboarded`, a JSM automation rule (Assets Automation - Offboarding) checks whether the leaving employee field `(customfield_12234)` is populated and then updates both schemas:
@@ -54,36 +31,4 @@ Phones (Phone): Clears Assigned to and sets Status to Unassigned.
 
 (If the leaving employee field is empty, the rule skips all asset updates and logs a diagnostic message to the audit log.)
 
-```mermaid
-%%{init: {
-  'theme': 'base',
-  'themeVariables': {
-    'fontFamily': 'system-ui, -apple-system, sans-serif',
-    'lineColor': '#64748b',
-    'edgeLabelBackground': '#ffffff',
-    'clusterBkg': '#f8fafc',
-    'clusterBorder': '#cbd5e1'
-  },
-  'flowchart': { 'curve': 'basis', 'nodeSpacing': 40, 'rankSpacing': 50 }
-}}%%
-flowchart TD
-    A["Offboarding Task Created<br/><i>Select Employee &amp; Employment End Date</i>"] -->|"Upstream Jira Automation"| B["Offboarding Subtasks Generated<br/><i>Hardware Return &amp; Account Revocation</i>"]
-    B --> C["Complete Collection &amp; Deactivation Subtasks"]
-    C --> D["Manually Transition Parent to 'Offboarded'"]
-
-    D -->|"Triggers Assets Automation - Offboarding"| E{"JSM Automation Engine"}
-
-    subgraph StaffSchema ["Staff Schema &gt; Employees"]
-        E --> F1["Set Status = Inactive"]
-        F1 --> F2["Set End Date = Employment End Date"]
-    end
-
-    subgraph AssetRegistry ["Asset Registry Schema"]
-        E --> G1["Laptops: Prepend Date &amp; Name to Assignment History,<br/>Clear 'Assigned to' &amp; Set Asset Status = Unassigned"]
-        E --> G2["Access Card &amp; Locker:<br/>Clear 'assigned_to' &amp; Set status = Available"]
-        E --> G3["Phone:<br/>Clear 'Assigned to' &amp; Set Status = Unassigned"]
-    end
-
-    F2 --> I["Removed from Active Confluence Lists"]
-    G1 --> H["Return Device to Spare / Maintenance Pool"]
-```
+![offboarding_flow_diagram](docs/images/offboarding_flow.svg)
