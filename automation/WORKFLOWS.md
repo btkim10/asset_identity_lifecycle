@@ -11,7 +11,7 @@ Lockers (objectTypeId = 217) & Access Cards (objectTypeId = 184): Runs an AQL lo
 
 (If no laptop is referenced on the onboarding task, the rule skips the asset updates and writes an entry to the automation audit log.)
 
-![onboarding_flow_diagram](docs/images/onboarding_flow.svg)
+![onboarding_flow_diagram](../docs/images/onboarding_flow.svg)
 
 ### Workflow - Offboarding
 When an offboarding task transitions from `To Do` or `In Progress` to `Offboarded`, a JSM automation rule (Assets Automation - Offboarding) checks whether the leaving employee field `(customfield_12234)` is populated and then updates both schemas:
@@ -31,4 +31,4 @@ Phones (Phone): Clears Assigned to and sets Status to Unassigned.
 
 (If the leaving employee field is empty, the rule skips all asset updates and logs a diagnostic message to the audit log.)
 
-![offboarding_flow_diagram](docs/images/offboarding_flow.svg)
+![offboarding_flow_diagram](../docs/images/offboarding_flow.svg)
