@@ -1,0 +1,489 @@
+{
+  "cloud": true,
+  "rules": [
+    {
+      "id": "<REDACTED_RULE_ID>",
+      "clientKey": "<REDACTED_CLIENT_KEY>",
+      "name": "Assets Automation - Offboarding",
+      "state": "DISABLED",
+      "description": "If an offboarding task is completed, the Assets database for both the Employee/Asset Registry will be updated",
+      "authorAccountId": "<REDACTED_ACCOUNT_ID>",
+      "actor": {
+        "type": "ACCOUNT_ID",
+        "value": "<REDACTED_ACTOR_ACCOUNT_ID>"
+      },
+      "created": null,
+      "updated": null,
+      "trigger": {
+        "id": "fc23adac-eed8-462f-9687-5e4803f06686",
+        "parentId": null,
+        "conditionParentId": null,
+        "component": "TRIGGER",
+        "type": "jira.issue.event.trigger:transitioned",
+        "value": {
+          "eventFilters": [
+            "ari:cloud:jira:<REDACTED_CLOUD_ID>:project/<REDACTED_PROJECT_ID>"
+          ],
+          "fromStatus": [
+            {
+              "type": "NAME",
+              "value": "In Progress"
+            },
+            {
+              "type": "NAME",
+              "value": "To Do"
+            }
+          ],
+          "toStatus": [
+            {
+              "type": "NAME",
+              "value": "Offboarded"
+            }
+          ],
+          "eventKey": "jira:issue_updated",
+          "issueEvent": "issue_generic"
+        },
+        "conditions": [
+          {
+            "id": "b47ca023-e77b-4b23-ac6e-837870c31106",
+            "parentId": null,
+            "conditionParentId": "fc23adac-eed8-462f-9687-5e4803f06686",
+            "component": "CONDITION",
+            "type": "jira.jql.condition",
+            "value": "project = DEMOOPS AND issuetype = 12173",
+            "conditions": [],
+            "children": [],
+            "schemaVersion": 1,
+            "connectionId": null,
+            "checksum": null
+          }
+        ],
+        "children": [],
+        "schemaVersion": 1,
+        "connectionId": null,
+        "checksum": null
+      },
+      "components": [
+        {
+          "id": "af89ac49-ca93-4823-ab4d-21c3c2220e6c",
+          "parentId": null,
+          "conditionParentId": null,
+          "component": "ACTION",
+          "type": "jira.create.variable",
+          "value": {
+            "id": "_customsmartvalue_id_0000000000002",
+            "name": {
+              "type": "FREE",
+              "value": "Name"
+            },
+            "type": "SMART",
+            "query": {
+              "type": "SMART",
+              "value": "{{issue.customfield_12234.key}}"
+            },
+            "lazy": false
+          },
+          "conditions": [],
+          "children": [],
+          "schemaVersion": 1,
+          "connectionId": null,
+          "checksum": null
+        },
+        {
+          "id": "0f453591-d225-4dba-ae43-01179c70f3e1",
+          "parentId": null,
+          "conditionParentId": null,
+          "component": "ACTION",
+          "type": "codebarrel.action.log",
+          "value": "{{Name}}",
+          "conditions": [],
+          "children": [],
+          "schemaVersion": 1,
+          "connectionId": null,
+          "checksum": null
+        },
+        {
+          "id": "1146baf3-9c64-4056-b672-eaf1f5db06ee",
+          "parentId": null,
+          "conditionParentId": null,
+          "component": "CONDITION",
+          "type": "jira.condition.container.block",
+          "value": null,
+          "conditions": [],
+          "children": [
+            {
+              "id": "e5b8fe04-93eb-4fa6-9875-d89ca10078f6",
+              "parentId": "1146baf3-9c64-4056-b672-eaf1f5db06ee",
+              "conditionParentId": null,
+              "component": "CONDITION_BLOCK",
+              "type": "jira.condition.if.block",
+              "value": {
+                "conditionMatchType": "ALL"
+              },
+              "conditions": [
+                {
+                  "id": "c4cd9fbb-119f-488a-92f7-b1a6c3fdb998",
+                  "parentId": null,
+                  "conditionParentId": "e5b8fe04-93eb-4fa6-9875-d89ca10078f6",
+                  "component": "CONDITION",
+                  "type": "jira.comparator.condition",
+                  "value": {
+                    "first": "{{issue.customfield_12234.key}}",
+                    "second": "",
+                    "operator": "NOT_EQUALS"
+                  },
+                  "conditions": [],
+                  "children": [],
+                  "schemaVersion": 1,
+                  "connectionId": null,
+                  "checksum": null
+                }
+              ],
+              "children": [
+                {
+                  "id": "20733e38-b1e0-4db5-a009-90312c761e1d",
+                  "parentId": "e5b8fe04-93eb-4fa6-9875-d89ca10078f6",
+                  "conditionParentId": null,
+                  "component": "BRANCH",
+                  "type": "cmdb.object.related",
+                  "value": {
+                    "workspaceId": "<REDACTED_WORKSPACE_ID>",
+                    "schemaId": "<SCHEMA_ID_STAFF>",
+                    "schemaLabel": "Staff",
+                    "cmdbQuery": "Key = \"{{issue.customfield_12234.key}}\""
+                  },
+                  "conditions": [],
+                  "children": [
+                    {
+                      "id": "2d1d5488-5b04-4906-93d8-29e7c60ada84",
+                      "parentId": "20733e38-b1e0-4db5-a009-90312c761e1d",
+                      "conditionParentId": null,
+                      "component": "ACTION",
+                      "type": "cmdb.object.edit.attributes",
+                      "value": {
+                        "attributes": [
+                          {
+                            "name": "Status",
+                            "value": "Inactive",
+                            "isLabel": null
+                          },
+                          {
+                            "name": "End Date",
+                            "value": "{{issue.customfield_12150}}",
+                            "isLabel": null
+                          }
+                        ]
+                      },
+                      "conditions": [],
+                      "children": [],
+                      "schemaVersion": 1,
+                      "connectionId": null,
+                      "checksum": null
+                    }
+                  ],
+                  "schemaVersion": 1,
+                  "connectionId": null,
+                  "checksum": null
+                },
+                {
+                  "id": "e4acdce7-15f2-4776-b38d-a13715d50700",
+                  "parentId": "e5b8fe04-93eb-4fa6-9875-d89ca10078f6",
+                  "conditionParentId": null,
+                  "component": "BRANCH",
+                  "type": "cmdb.object.related",
+                  "value": {
+                    "workspaceId": "<REDACTED_WORKSPACE_ID>",
+                    "schemaId": "<SCHEMA_ID_ASSET_REGISTRY>",
+                    "schemaLabel": "Asset Registry",
+                    "cmdbQuery": "objectType= \"Laptops\" AND \"Assigned to\" = \"{{issue.customfield_12234.key}}\""
+                  },
+                  "conditions": [],
+                  "children": [
+                    {
+                      "id": "cf03bb5f-00ad-4060-8d89-f15578d49e68",
+                      "parentId": "e4acdce7-15f2-4776-b38d-a13715d50700",
+                      "conditionParentId": null,
+                      "component": "ACTION",
+                      "type": "jira.create.variable",
+                      "value": {
+                        "id": "_customsmartvalue_id_0000000000003",
+                        "name": {
+                          "type": "FREE",
+                          "value": "History"
+                        },
+                        "type": "SMART",
+                        "query": {
+                          "type": "SMART",
+                          "value": "{{object.Assignment History}}"
+                        },
+                        "lazy": false
+                      },
+                      "conditions": [],
+                      "children": [],
+                      "schemaVersion": 1,
+                      "connectionId": null,
+                      "checksum": null
+                    },
+                    {
+                      "id": "5b1c3800-d5ca-477d-8299-489e03586af2",
+                      "parentId": "e4acdce7-15f2-4776-b38d-a13715d50700",
+                      "conditionParentId": null,
+                      "component": "ACTION",
+                      "type": "codebarrel.action.log",
+                      "value": "{{history}}",
+                      "conditions": [],
+                      "children": [],
+                      "schemaVersion": 1,
+                      "connectionId": null,
+                      "checksum": null
+                    },
+                    {
+                      "id": "cf8ac81a-51bf-4a7b-904c-a1aa2b01e185",
+                      "parentId": "e4acdce7-15f2-4776-b38d-a13715d50700",
+                      "conditionParentId": null,
+                      "component": "ACTION",
+                      "type": "cmdb.object.edit.attributes",
+                      "value": {
+                        "attributes": [
+                          {
+                            "name": "Asset Status",
+                            "value": "Unassigned",
+                            "isLabel": null
+                          },
+                          {
+                            "name": "Assignment History",
+                            "value": "{{today()}} - {{Name}} - {{History}} ",
+                            "isLabel": null
+                          },
+                          {
+                            "name": "Assigned to",
+                            "value": null,
+                            "isLabel": null
+                          }
+                        ]
+                      },
+                      "conditions": [],
+                      "children": [],
+                      "schemaVersion": 1,
+                      "connectionId": null,
+                      "checksum": null
+                    }
+                  ],
+                  "schemaVersion": 1,
+                  "connectionId": null,
+                  "checksum": null
+                },
+                {
+                  "id": "5b3195e4-6022-4b4b-b37d-66fa85cfce29",
+                  "parentId": "e5b8fe04-93eb-4fa6-9875-d89ca10078f6",
+                  "conditionParentId": null,
+                  "component": "BRANCH",
+                  "type": "cmdb.object.related",
+                  "value": {
+                    "workspaceId": "<REDACTED_WORKSPACE_ID>",
+                    "schemaId": "<SCHEMA_ID_ASSET_REGISTRY>",
+                    "schemaLabel": "Asset Registry",
+                    "cmdbQuery": "objectType = \"access_card\" AND \"assigned_to\" = \"{{issue.customfield_12234.key}}\""
+                  },
+                  "conditions": [],
+                  "children": [
+                    {
+                      "id": "7fdf0d68-2e4c-4bb7-a606-f47f4f66da95",
+                      "parentId": "5b3195e4-6022-4b4b-b37d-66fa85cfce29",
+                      "conditionParentId": null,
+                      "component": "ACTION",
+                      "type": "cmdb.object.edit.attributes",
+                      "value": {
+                        "attributes": [
+                          {
+                            "name": "assigned_to",
+                            "value": null,
+                            "isLabel": null
+                          },
+                          {
+                            "name": "status",
+                            "value": "Available",
+                            "isLabel": null
+                          }
+                        ]
+                      },
+                      "conditions": [],
+                      "children": [],
+                      "schemaVersion": 1,
+                      "connectionId": null,
+                      "checksum": null
+                    }
+                  ],
+                  "schemaVersion": 1,
+                  "connectionId": null,
+                  "checksum": null
+                },
+                {
+                  "id": "c092cf97-cd0f-404c-8dda-f4c11d278995",
+                  "parentId": "e5b8fe04-93eb-4fa6-9875-d89ca10078f6",
+                  "conditionParentId": null,
+                  "component": "BRANCH",
+                  "type": "cmdb.object.related",
+                  "value": {
+                    "workspaceId": "<REDACTED_WORKSPACE_ID>",
+                    "schemaId": "<SCHEMA_ID_ASSET_REGISTRY>",
+                    "schemaLabel": "Asset Registry",
+                    "cmdbQuery": "objectType=\"Locker\" AND \"assigned_to\" = \"{{issue.customfield_12234.key}}\""
+                  },
+                  "conditions": [],
+                  "children": [
+                    {
+                      "id": "63e9cbf9-086d-42a3-9699-a0b8aa184152",
+                      "parentId": "c092cf97-cd0f-404c-8dda-f4c11d278995",
+                      "conditionParentId": null,
+                      "component": "ACTION",
+                      "type": "cmdb.object.edit.attributes",
+                      "value": {
+                        "attributes": [
+                          {
+                            "name": "assigned_to",
+                            "value": null,
+                            "isLabel": null
+                          },
+                          {
+                            "name": "status",
+                            "value": "Available",
+                            "isLabel": null
+                          }
+                        ]
+                      },
+                      "conditions": [],
+                      "children": [],
+                      "schemaVersion": 1,
+                      "connectionId": null,
+                      "checksum": null
+                    }
+                  ],
+                  "schemaVersion": 1,
+                  "connectionId": null,
+                  "checksum": null
+                },
+                {
+                  "id": "a72b9594-8f40-4bfc-978a-1ac50b275dc8",
+                  "parentId": "e5b8fe04-93eb-4fa6-9875-d89ca10078f6",
+                  "conditionParentId": null,
+                  "component": "BRANCH",
+                  "type": "cmdb.object.related",
+                  "value": {
+                    "workspaceId": "<REDACTED_WORKSPACE_ID>",
+                    "schemaId": "<SCHEMA_ID_ASSET_REGISTRY>",
+                    "schemaLabel": "Asset Registry",
+                    "cmdbQuery": "objectType=\"Phone\" AND \"assigned_to\" = \"{{issue.customfield_12234.key}}\""
+                  },
+                  "conditions": [],
+                  "children": [
+                    {
+                      "id": "8a7063d4-db6d-4fdc-8449-33d4f0659910",
+                      "parentId": "a72b9594-8f40-4bfc-978a-1ac50b275dc8",
+                      "conditionParentId": null,
+                      "component": "ACTION",
+                      "type": "cmdb.object.edit.attributes",
+                      "value": {
+                        "attributes": [
+                          {
+                            "name": "Assigned to",
+                            "value": null,
+                            "isLabel": null
+                          },
+                          {
+                            "name": "Status",
+                            "value": "Unassigned",
+                            "isLabel": null
+                          }
+                        ]
+                      },
+                      "conditions": [],
+                      "children": [],
+                      "schemaVersion": 1,
+                      "connectionId": null,
+                      "checksum": null
+                    }
+                  ],
+                  "schemaVersion": 1,
+                  "connectionId": null,
+                  "checksum": null
+                }
+              ],
+              "schemaVersion": 1,
+              "connectionId": null,
+              "checksum": null
+            },
+            {
+              "id": "59d6a20c-2b94-46f0-baa3-4de00523f52e",
+              "parentId": "1146baf3-9c64-4056-b672-eaf1f5db06ee",
+              "conditionParentId": null,
+              "component": "CONDITION_BLOCK",
+              "type": "jira.condition.if.block",
+              "value": {
+                "conditionMatchType": "ALL"
+              },
+              "conditions": [],
+              "children": [
+                {
+                  "id": "4fbde084-2876-40e0-a123-673dbe881945",
+                  "parentId": "59d6a20c-2b94-46f0-baa3-4de00523f52e",
+                  "conditionParentId": null,
+                  "component": "ACTION",
+                  "type": "codebarrel.action.log",
+                  "value": "The offboarding task did not include the name of the leaving employee ",
+                  "conditions": [],
+                  "children": [],
+                  "schemaVersion": 1,
+                  "connectionId": null,
+                  "checksum": null
+                }
+              ],
+              "schemaVersion": 1,
+              "connectionId": null,
+              "checksum": null
+            }
+          ],
+          "schemaVersion": 1,
+          "connectionId": null,
+          "checksum": null
+        }
+      ],
+      "canOtherRuleTrigger": false,
+      "notifyOnError": "FIRSTERROR",
+      "projects": [],
+      "labels": [],
+      "tags": [
+        {
+          "id": "<REDACTED_TAG_ID>",
+          "ruleIdUuid": "<REDACTED_RULE_UUID>",
+          "tagType": "IS_RULE_UPDATED",
+          "tagValue": "true"
+        }
+      ],
+      "ruleScope": {
+        "resources": [
+          "ari:cloud:jira:<REDACTED_CLOUD_ID>:project/<REDACTED_PROJECT_ID>"
+        ]
+      },
+      "ruleHome": {
+        "ruleLifecycleHome": {
+          "locationARI": "ari:cloud:jira:<REDACTED_CLOUD_ID>:project/<REDACTED_PROJECT_ID>"
+        },
+        "ruleBillingHome": {
+          "locationARI": "ari:cloud:jira-software:<REDACTED_CLOUD_ID>:site/<REDACTED_SITE_ID>"
+        }
+      },
+      "writeAccessType": "OWNER_ONLY",
+      "readAccessType": "UNRESTRICTED",
+      "collaborators": [],
+      "billingType": "NORMAL",
+      "idUuid": "<REDACTED_RULE_UUID>",
+      "partitionId": "<REDACTED_PARTITION_ID>",
+      "checksum": null,
+      "currentVersionId": null,
+      "ruleArchetype": null,
+      "draftId": null,
+      "editRestrictions": null
+    }
+  ]
+}

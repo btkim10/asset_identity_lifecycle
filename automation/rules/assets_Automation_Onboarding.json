@@ -1,0 +1,507 @@
+{
+  "cloud": true,
+  "rules": [
+    {
+      "id": "<REDACTED_RULE_ID>",
+      "clientKey": "<REDACTED_CLIENT_KEY>",
+      "name": "Assets Automation - Onboarding",
+      "state": "DISABLED",
+      "description": "If an onboarding task is completed, the Assets/Employee database will be updated. These updates will flow through onto Confluence pages - Staff Contacts and Confluence Assets Registry",
+      "authorAccountId": "<REDACTED_ACCOUNT_ID>",
+      "actor": {
+        "type": "ACCOUNT_ID",
+        "value": "<REDACTED_ACTOR_ACCOUNT_ID>"
+      },
+      "created": null,
+      "updated": null,
+      "trigger": {
+        "id": "7a679813-e344-4685-bf94-097b5dcd4570",
+        "parentId": null,
+        "conditionParentId": null,
+        "component": "TRIGGER",
+        "type": "jira.issue.event.trigger:transitioned",
+        "value": {
+          "eventFilters": [
+            "ari:cloud:jira:<REDACTED_CLOUD_ID>:project/<REDACTED_PROJECT_ID>"
+          ],
+          "fromStatus": [
+            {
+              "type": "NAME",
+              "value": "In Progress"
+            },
+            {
+              "type": "NAME",
+              "value": "To Do"
+            }
+          ],
+          "toStatus": [
+            {
+              "type": "NAME",
+              "value": "Onboarded"
+            }
+          ],
+          "eventKey": "jira:issue_updated",
+          "issueEvent": "issue_generic"
+        },
+        "conditions": [
+          {
+            "id": "a478fd9b-e598-4edb-a22b-98f160bf618f",
+            "parentId": null,
+            "conditionParentId": "7a679813-e344-4685-bf94-097b5dcd4570",
+            "component": "CONDITION",
+            "type": "jira.comparator.condition",
+            "value": {
+              "first": "{{issue.issueType.id}}",
+              "second": "11873",
+              "operator": "EQUALS"
+            },
+            "conditions": [],
+            "children": [],
+            "schemaVersion": 1,
+            "connectionId": null,
+            "checksum": null
+          }
+        ],
+        "children": [],
+        "schemaVersion": 1,
+        "connectionId": null,
+        "checksum": null
+      },
+      "components": [
+        {
+          "id": "bdf7826e-eee8-44f3-8879-22cbfcaa132b",
+          "parentId": null,
+          "conditionParentId": null,
+          "component": "ACTION",
+          "type": "cmdb.object.create",
+          "value": {
+            "workspaceId": "<REDACTED_WORKSPACE_ID>",
+            "schemaLabel": "Staff",
+            "schemaId": "<SCHEMA_ID_STAFF>",
+            "objectTypeLabel": "Employees",
+            "objectTypeId": "13",
+            "attributes": [
+              {
+                "name": "Name",
+                "value": "{{issue.customfield_12136}}",
+                "isLabel": true
+              },
+              {
+                "name": "Job Role",
+                "value": "{{issue.customfield_12228}}",
+                "isLabel": false
+              },
+              {
+                "name": "Department",
+                "value": "{{issue.customfield_12224}}",
+                "isLabel": false
+              },
+              {
+                "name": "Email",
+                "value": "{{issue.customfield_12232}}",
+                "isLabel": false
+              },
+              {
+                "name": "Employment Type",
+                "value": "{{issue.customfield_12230}}",
+                "isLabel": false
+              },
+              {
+                "name": "Start Date",
+                "value": "{{triggerIssue.customfield_12059}}",
+                "isLabel": false
+              },
+              {
+                "name": "Mobile",
+                "value": "{{issue.customfield_12231}}",
+                "isLabel": false
+              },
+              {
+                "name": "Mobile Number Ownership",
+                "value": "{{issue.customfield_12142}}",
+                "isLabel": false
+              },
+              {
+                "name": "Status",
+                "value": "Active",
+                "isLabel": false
+              }
+            ]
+          },
+          "conditions": [],
+          "children": [],
+          "schemaVersion": 1,
+          "connectionId": null,
+          "checksum": null
+        },
+        {
+          "id": "93d9f3b5-0579-4dd0-89d9-040cea1c8d92",
+          "parentId": null,
+          "conditionParentId": null,
+          "component": "ACTION",
+          "type": "codebarrel.action.log",
+          "value": "Name: {{issue.customfield_12136}} Job Role: {{issue.customfield_12228}} Department: {{issue.customfield_12224}}",
+          "conditions": [],
+          "children": [],
+          "schemaVersion": 1,
+          "connectionId": null,
+          "checksum": null
+        },
+        {
+          "id": "a3ea33a3-cdbb-4829-83d4-8637d1642d3e",
+          "parentId": null,
+          "conditionParentId": null,
+          "component": "CONDITION",
+          "type": "jira.condition.container.block",
+          "value": null,
+          "conditions": [],
+          "children": [
+            {
+              "id": "02a64129-0f3e-4bd0-9e4d-b1342e9a8b2a",
+              "parentId": "a3ea33a3-cdbb-4829-83d4-8637d1642d3e",
+              "conditionParentId": null,
+              "component": "CONDITION_BLOCK",
+              "type": "jira.condition.if.block",
+              "value": {
+                "conditionMatchType": "ALL"
+              },
+              "conditions": [
+                {
+                  "id": "c510ae83-ed74-450f-8dd7-990fbf7f6709",
+                  "parentId": null,
+                  "conditionParentId": "02a64129-0f3e-4bd0-9e4d-b1342e9a8b2a",
+                  "component": "CONDITION",
+                  "type": "jira.comparator.condition",
+                  "value": {
+                    "first": "{{issue.customfield_12184}}",
+                    "second": "",
+                    "operator": "NOT_EQUALS"
+                  },
+                  "conditions": [],
+                  "children": [],
+                  "schemaVersion": 1,
+                  "connectionId": null,
+                  "checksum": null
+                }
+              ],
+              "children": [
+                {
+                  "id": "fb3e8c6b-8133-4ed0-ae92-72d11d87f764",
+                  "parentId": "02a64129-0f3e-4bd0-9e4d-b1342e9a8b2a",
+                  "conditionParentId": null,
+                  "component": "ACTION",
+                  "type": "codebarrel.action.log",
+                  "value": "Object: {{issue.customfield_12184}} Name: {{issue.customfield_12184.Name}} Key: {{issue.customfield_12184.Key}}",
+                  "conditions": [],
+                  "children": [],
+                  "schemaVersion": 1,
+                  "connectionId": null,
+                  "checksum": null
+                },
+                {
+                  "id": "957681ed-bcd3-4d08-8fdc-57db0f9192a5",
+                  "parentId": "02a64129-0f3e-4bd0-9e4d-b1342e9a8b2a",
+                  "conditionParentId": null,
+                  "component": "BRANCH",
+                  "type": "cmdb.object.related",
+                  "value": {
+                    "workspaceId": "<REDACTED_WORKSPACE_ID>",
+                    "schemaId": "<SCHEMA_ID_ASSET_REGISTRY>",
+                    "schemaLabel": "Asset Registry",
+                    "cmdbQuery": "objectTypeId = 67 AND Key = \"{{issue.customfield_12184.Key}}\""
+                  },
+                  "conditions": [],
+                  "children": [
+                    {
+                      "id": "55a2f22e-a1de-4627-8fb5-8f9638a3552b",
+                      "parentId": "957681ed-bcd3-4d08-8fdc-57db0f9192a5",
+                      "conditionParentId": null,
+                      "component": "ACTION",
+                      "type": "cmdb.object.edit.attributes",
+                      "value": {
+                        "attributes": [
+                          {
+                            "name": "Assigned to",
+                            "value": "{{issue.customfield_12136}}",
+                            "isLabel": null
+                          },
+                          {
+                            "name": "Asset Status",
+                            "value": "Assigned",
+                            "isLabel": null
+                          },
+                          {
+                            "name": "Atlassian Account ID",
+                            "value": "{{issue.customfield_12136.Key}}",
+                            "isLabel": null
+                          }
+                        ]
+                      },
+                      "conditions": [],
+                      "children": [],
+                      "schemaVersion": 1,
+                      "connectionId": null,
+                      "checksum": null
+                    }
+                  ],
+                  "schemaVersion": 1,
+                  "connectionId": null,
+                  "checksum": null
+                },
+                {
+                  "id": "15fd39fc-d907-46ee-a715-9ce3e757e1ab",
+                  "parentId": "02a64129-0f3e-4bd0-9e4d-b1342e9a8b2a",
+                  "conditionParentId": null,
+                  "component": "BRANCH",
+                  "type": "cmdb.object.related",
+                  "value": {
+                    "workspaceId": "<REDACTED_WORKSPACE_ID>",
+                    "schemaId": "<SCHEMA_ID_ASSET_REGISTRY>",
+                    "schemaLabel": "Asset Registry",
+                    "cmdbQuery": "objectTypeId=217 AND KEY = \"{{issue.customfield_12223.Key}}\""
+                  },
+                  "conditions": [],
+                  "children": [
+                    {
+                      "id": "944d173d-9522-468b-9f5a-334db87964f5",
+                      "parentId": "15fd39fc-d907-46ee-a715-9ce3e757e1ab",
+                      "conditionParentId": null,
+                      "component": "ACTION",
+                      "type": "cmdb.lookup.objects",
+                      "value": {
+                        "workspaceId": "<REDACTED_WORKSPACE_ID>",
+                        "schemaId": "<SCHEMA_ID_STAFF>",
+                        "schemaLabel": "Staff",
+                        "customSmartValue": {
+                          "id": "_customsmartvalue_id_0000000000001",
+                          "name": {
+                            "type": "FREE",
+                            "value": "lookupObjects"
+                          },
+                          "type": "IQL",
+                          "query": {
+                            "type": "SMART",
+                            "value": "objectType = \"Employees\" AND Name = \"{{issue.customfield_12136}}\""
+                          },
+                          "lazy": false
+                        },
+                        "searchResultsLimit": 100
+                      },
+                      "conditions": [],
+                      "children": [],
+                      "schemaVersion": 1,
+                      "connectionId": null,
+                      "checksum": null
+                    },
+                    {
+                      "id": "463acb28-271c-4460-9833-6e5e9f380c74",
+                      "parentId": "15fd39fc-d907-46ee-a715-9ce3e757e1ab",
+                      "conditionParentId": null,
+                      "component": "ACTION",
+                      "type": "codebarrel.action.log",
+                      "value": "Lookup count: {{lookupObjects.size}} Employee name: {{lookupObjects.first.Name}} Employee key: {{lookupObjects.first.Key}} Employee ID: {{lookupObjects.first.id}}",
+                      "conditions": [],
+                      "children": [],
+                      "schemaVersion": 1,
+                      "connectionId": null,
+                      "checksum": null
+                    },
+                    {
+                      "id": "4859894e-0acd-4575-94a3-224d7bf983b3",
+                      "parentId": "15fd39fc-d907-46ee-a715-9ce3e757e1ab",
+                      "conditionParentId": null,
+                      "component": "ACTION",
+                      "type": "cmdb.object.edit.attributes",
+                      "value": {
+                        "attributes": [
+                          {
+                            "name": "assigned_to",
+                            "value": "{{lookupObjects.first.Key}}",
+                            "isLabel": null
+                          },
+                          {
+                            "name": "status",
+                            "value": "In Use",
+                            "isLabel": null
+                          }
+                        ]
+                      },
+                      "conditions": [],
+                      "children": [],
+                      "schemaVersion": 1,
+                      "connectionId": null,
+                      "checksum": null
+                    }
+                  ],
+                  "schemaVersion": 1,
+                  "connectionId": null,
+                  "checksum": null
+                },
+                {
+                  "id": "21b6dfa2-537f-4a1e-977b-9a3f349e88d5",
+                  "parentId": "02a64129-0f3e-4bd0-9e4d-b1342e9a8b2a",
+                  "conditionParentId": null,
+                  "component": "BRANCH",
+                  "type": "cmdb.object.related",
+                  "value": {
+                    "workspaceId": "<REDACTED_WORKSPACE_ID>",
+                    "schemaId": "<SCHEMA_ID_ASSET_REGISTRY>",
+                    "schemaLabel": "Asset Registry",
+                    "cmdbQuery": "objectTypeId=184 AND KEY = \"{{issue.customfield_12222.Key}}\""
+                  },
+                  "conditions": [],
+                  "children": [
+                    {
+                      "id": "96decef9-0b67-4542-bdf5-199a4fca463f",
+                      "parentId": "21b6dfa2-537f-4a1e-977b-9a3f349e88d5",
+                      "conditionParentId": null,
+                      "component": "ACTION",
+                      "type": "cmdb.lookup.objects",
+                      "value": {
+                        "workspaceId": "<REDACTED_WORKSPACE_ID>",
+                        "schemaId": "<SCHEMA_ID_STAFF>",
+                        "schemaLabel": "Staff",
+                        "customSmartValue": {
+                          "id": "_customsmartvalue_id_0000000000001",
+                          "name": {
+                            "type": "FREE",
+                            "value": "lookupObjects"
+                          },
+                          "type": "IQL",
+                          "query": {
+                            "type": "SMART",
+                            "value": "objectType = \"Employees\" AND Name = \"{{issue.customfield_12136}}\""
+                          },
+                          "lazy": false
+                        },
+                        "searchResultsLimit": 100
+                      },
+                      "conditions": [],
+                      "children": [],
+                      "schemaVersion": 1,
+                      "connectionId": null,
+                      "checksum": null
+                    },
+                    {
+                      "id": "5bd5f7c9-b4b5-4de7-8a0a-ab5931e1a68c",
+                      "parentId": "21b6dfa2-537f-4a1e-977b-9a3f349e88d5",
+                      "conditionParentId": null,
+                      "component": "ACTION",
+                      "type": "codebarrel.action.log",
+                      "value": "Lookup count: {{lookupObjects.size}} Employee name: {{lookupObjects.first.Name}} Employee key: {{lookupObjects.first.Key}} Employee ID: {{lookupObjects.first.id}}",
+                      "conditions": [],
+                      "children": [],
+                      "schemaVersion": 1,
+                      "connectionId": null,
+                      "checksum": null
+                    },
+                    {
+                      "id": "659fd99e-5bc1-45d5-a342-12dfcd9b2e3c",
+                      "parentId": "21b6dfa2-537f-4a1e-977b-9a3f349e88d5",
+                      "conditionParentId": null,
+                      "component": "ACTION",
+                      "type": "cmdb.object.edit.attributes",
+                      "value": {
+                        "attributes": [
+                          {
+                            "name": "assigned_to",
+                            "value": "{{lookupObjects.first.Key}} ",
+                            "isLabel": null
+                          },
+                          {
+                            "name": "status",
+                            "value": "In Use",
+                            "isLabel": null
+                          }
+                        ]
+                      },
+                      "conditions": [],
+                      "children": [],
+                      "schemaVersion": 1,
+                      "connectionId": null,
+                      "checksum": null
+                    }
+                  ],
+                  "schemaVersion": 1,
+                  "connectionId": null,
+                  "checksum": null
+                }
+              ],
+              "schemaVersion": 1,
+              "connectionId": null,
+              "checksum": null
+            },
+            {
+              "id": "b9957498-b77f-423a-8054-6c6e3ad80927",
+              "parentId": "a3ea33a3-cdbb-4829-83d4-8637d1642d3e",
+              "conditionParentId": null,
+              "component": "CONDITION_BLOCK",
+              "type": "jira.condition.if.block",
+              "value": {
+                "conditionMatchType": "ALL"
+              },
+              "conditions": [],
+              "children": [
+                {
+                  "id": "c846e5f6-600a-4d61-84d6-2ac329df7fea",
+                  "parentId": "b9957498-b77f-423a-8054-6c6e3ad80927",
+                  "conditionParentId": null,
+                  "component": "ACTION",
+                  "type": "codebarrel.action.log",
+                  "value": "The onboarding task did not include the laptop name. The new user does not reference a laptop device.",
+                  "conditions": [],
+                  "children": [],
+                  "schemaVersion": 1,
+                  "connectionId": null,
+                  "checksum": null
+                }
+              ],
+              "schemaVersion": 1,
+              "connectionId": null,
+              "checksum": null
+            }
+          ],
+          "schemaVersion": 1,
+          "connectionId": null,
+          "checksum": null
+        }
+      ],
+      "canOtherRuleTrigger": false,
+      "notifyOnError": "FIRSTERROR",
+      "projects": [],
+      "labels": [],
+      "tags": [
+        {
+          "id": "<REDACTED_TAG_ID>",
+          "ruleIdUuid": "<REDACTED_RULE_UUID>",
+          "tagType": "IS_RULE_UPDATED",
+          "tagValue": "true"
+        }
+      ],
+      "ruleScope": {
+        "resources": [
+          "ari:cloud:jira:<REDACTED_CLOUD_ID>:project/<REDACTED_PROJECT_ID>"
+        ]
+      },
+      "ruleHome": {
+        "ruleLifecycleHome": {
+          "locationARI": "ari:cloud:jira:<REDACTED_CLOUD_ID>:project/<REDACTED_PROJECT_ID>"
+        },
+        "ruleBillingHome": {
+          "locationARI": "ari:cloud:jira-software:<REDACTED_CLOUD_ID>:site/<REDACTED_SITE_ID>"
+        }
+      },
+      "writeAccessType": "OWNER_ONLY",
+      "readAccessType": "UNRESTRICTED",
+      "collaborators": [],
+      "billingType": "NORMAL",
+      "idUuid": "<REDACTED_RULE_UUID>",
+      "partitionId": "<REDACTED_PARTITION_ID>",
+      "checksum": null,
+      "currentVersionId": null,
+      "ruleArchetype": null,
+      "draftId": null,
+      "editRestrictions": null
+    }
+  ]
+}

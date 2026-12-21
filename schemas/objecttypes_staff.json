@@ -1,0 +1,74 @@
+[
+  {
+    "workspaceId": "<REDACTED_WORKSPACE_ID>",
+    "globalId": "<REDACTED_WORKSPACE_ID>:11",
+    "id": "11",
+    "name": "Department",
+    "displayName": "Department",
+    "type": 0,
+    "icon": {
+      "id": "88",
+      "name": "Parallel Tasks",
+      "url16": "https://api.atlassian.com/jsm/assets/workspace/<REDACTED_WORKSPACE_ID>/v1/objecttype/11/icon.png?size=16",
+      "url48": "https://api.atlassian.com/jsm/assets/workspace/<REDACTED_WORKSPACE_ID>/v1/objecttype/11/icon.png?size=48"
+    },
+    "position": 1,
+    "created": "2026-08-12T08:00:18.916Z",
+    "updated": "2026-08-12T08:00:18.916Z",
+    "objectCount": 0,
+    "objectSchemaId": "<SCHEMA_ID_STAFF>",
+    "inherited": false,
+    "abstractObjectType": false,
+    "parentObjectTypeInherited": false,
+    "schemaLabel": "Staff",
+    "schemaDisplayLabel": "Staff"
+  },
+  {
+    "workspaceId": "<REDACTED_WORKSPACE_ID>",
+    "globalId": "<REDACTED_WORKSPACE_ID>:12",
+    "id": "12",
+    "name": "Role",
+    "displayName": "Role",
+    "type": 0,
+    "icon": {
+      "id": "97",
+      "name": "Puzzle",
+      "url16": "https://api.atlassian.com/jsm/assets/workspace/<REDACTED_WORKSPACE_ID>/v1/objecttype/12/icon.png?size=16",
+      "url48": "https://api.atlassian.com/jsm/assets/workspace/<REDACTED_WORKSPACE_ID>/v1/objecttype/12/icon.png?size=48"
+    },
+    "position": 2,
+    "created": "2026-08-12T08:00:19.430Z",
+    "updated": "2026-08-12T08:00:19.430Z",
+    "objectCount": 0,
+    "objectSchemaId": "<SCHEMA_ID_STAFF>",
+    "inherited": false,
+    "abstractObjectType": false,
+    "parentObjectTypeInherited": false,
+    "schemaLabel": "Staff",
+    "schemaDisplayLabel": "Staff"
+  },
+  {
+    "workspaceId": "<REDACTED_WORKSPACE_ID>",
+    "globalId": "<REDACTED_WORKSPACE_ID>:13",
+    "id": "13",
+    "name": "Employees",
+    "displayName": "Employees",
+    "type": 0,
+    "icon": {
+      "id": "135",
+      "name": "User",
+      "url16": "https://api.atlassian.com/jsm/assets/workspace/<REDACTED_WORKSPACE_ID>/v1/objecttype/13/icon.png?size=16",
+      "url48": "https://api.atlassian.com/jsm/assets/workspace/<REDACTED_WORKSPACE_ID>/v1/objecttype/13/icon.png?size=48"
+    },
+    "position": 0,
+    "created": "2026-08-12T08:00:19.900Z",
+    "updated": "2026-08-12T08:00:19.900Z",
+    "objectCount": 0,
+    "objectSchemaId": "<SCHEMA_ID_STAFF>",
+    "inherited": false,
+    "abstractObjectType": false,
+    "parentObjectTypeInherited": false,
+    "schemaLabel": "Staff",
+    "schemaDisplayLabel": "Staff"
+  }
+]

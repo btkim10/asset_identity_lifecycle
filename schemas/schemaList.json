@@ -1,0 +1,127 @@
+{
+  "values": [
+    {
+      "workspaceId": "<REDACTED_WORKSPACE_ID>",
+      "globalId": "<REDACTED_WORKSPACE_ID>:<SCHEMA_ID_BUSINESS_PORTFOLIO>",
+      "id": "<SCHEMA_ID_BUSINESS_PORTFOLIO>",
+      "name": "a_business_portfolio",
+      "displayName": "Business Portfolio",
+      "objectSchemaKey": "A_BP",
+      "created": "2026-08-25T08:20:40.084Z",
+      "updated": "2026-08-25T08:20:40.084Z",
+      "objectCount": 0,
+      "objectTypeCount": 2,
+      "description": "Schema for business services and organizational entities",
+      "status": "Ok",
+      "canManage": true,
+      "atlassianTemplateId": "<REDACTED_TEMPLATE_ID>",
+      "crossSchemaReferencingAllowed": true,
+      "cdmData": {
+        "types": [
+          {
+            "key": "ari:cloud:cdm::schema/business_portfolio/1",
+            "version": 1,
+            "opinionated": true
+          }
+        ]
+      }
+    },
+    {
+      "workspaceId": "<REDACTED_WORKSPACE_ID>",
+      "globalId": "<REDACTED_WORKSPACE_ID>:<SCHEMA_ID_SOFTWARE_REGISTRY>",
+      "id": "<SCHEMA_ID_SOFTWARE_REGISTRY>",
+      "name": "a_software_registry",
+      "displayName": "Software Registry",
+      "objectSchemaKey": "A_SR",
+      "created": "2026-08-25T08:20:40.083Z",
+      "updated": "2026-08-25T08:20:40.083Z",
+      "objectCount": 51,
+      "objectTypeCount": 5,
+      "description": "Schema for software services, applications, and tools used in the organization",
+      "status": "Ok",
+      "canManage": true,
+      "atlassianTemplateId": "<REDACTED_TEMPLATE_ID>",
+      "crossSchemaReferencingAllowed": true,
+      "cdmData": {
+        "types": [
+          {
+            "key": "ari:cloud:cdm::schema/software_registry/1",
+            "version": 1,
+            "opinionated": true
+          }
+        ]
+      }
+    },
+    {
+      "workspaceId": "<REDACTED_WORKSPACE_ID>",
+      "globalId": "<REDACTED_WORKSPACE_ID>:<SCHEMA_ID_ASSET_REGISTRY>",
+      "id": "<SCHEMA_ID_ASSET_REGISTRY>",
+      "name": "Asset Registry",
+      "displayName": "Asset Registry",
+      "objectSchemaKey": "AM",
+      "created": "2026-08-17T02:30:44.943Z",
+      "updated": "2026-08-17T05:03:02.119Z",
+      "objectCount": 368,
+      "objectTypeCount": 15,
+      "description": "",
+      "status": "Ok",
+      "canManage": true,
+      "atlassianTemplateId": "it_assets_management",
+      "crossSchemaReferencingAllowed": true
+    },
+    {
+      "workspaceId": "<REDACTED_WORKSPACE_ID>",
+      "globalId": "<REDACTED_WORKSPACE_ID>:<SCHEMA_ID_IMPORT_DATA>",
+      "id": "<SCHEMA_ID_IMPORT_DATA>",
+      "name": "import_data",
+      "displayName": "Import Data",
+      "objectSchemaKey": "ID",
+      "created": "2026-09-18T01:23:11.891Z",
+      "updated": "2026-09-18T01:23:11.891Z",
+      "objectCount": 0,
+      "objectTypeCount": 0,
+      "description": "From Web address",
+      "status": "Ok",
+      "canManage": true,
+      "crossSchemaReferencingAllowed": false
+    },
+    {
+      "workspaceId": "<REDACTED_WORKSPACE_ID>",
+      "globalId": "<REDACTED_WORKSPACE_ID>:<SCHEMA_ID_SERVICES>",
+      "id": "<SCHEMA_ID_SERVICES>",
+      "name": "Services",
+      "displayName": "Services",
+      "objectSchemaKey": "SVC",
+      "created": "2024-09-12T00:17:59.304Z",
+      "updated": "2024-09-12T00:17:59.753Z",
+      "objectCount": 51,
+      "objectTypeCount": 4,
+      "description": "Contains the 'Service' object type and services your site uses across projects.",
+      "status": "Ok",
+      "canManage": false,
+      "crossSchemaReferencingAllowed": true
+    },
+    {
+      "workspaceId": "<REDACTED_WORKSPACE_ID>",
+      "globalId": "<REDACTED_WORKSPACE_ID>:<SCHEMA_ID_STAFF>",
+      "id": "<SCHEMA_ID_STAFF>",
+      "name": "Staff",
+      "displayName": "Staff",
+      "objectSchemaKey": "STAF",
+      "created": "2026-08-12T08:00:18.179Z",
+      "updated": "2026-08-12T08:00:18.179Z",
+      "objectCount": 91,
+      "objectTypeCount": 3,
+      "description": "People Management",
+      "status": "Ok",
+      "canManage": true,
+      "atlassianTemplateId": "people",
+      "crossSchemaReferencingAllowed": true
+    }
+  ],
+  "startAt": 0,
+  "maxResults": 25,
+  "total": 6,
+  "isLast": true,
+  "last": true
+}
