@@ -50,7 +50,7 @@
             "conditionParentId": "fc23adac-eed8-462f-9687-5e4803f06686",
             "component": "CONDITION",
             "type": "jira.jql.condition",
-            "value": "project = DEMOOPS AND issuetype = 12173",
+            "value": "project = REDACTED AND issuetype = 12173",
             "conditions": [],
             "children": [],
             "schemaVersion": 1,
