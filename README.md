@@ -1,4 +1,4 @@
-##Workflow
+### Workflow - Onboarding
 When an onboarding task transitions from To Do or In Progress to Onboarded, a JSM automation rule (Assets Automation - Onboarding) executes the following updates across both schemas:
 
 Create Employee Record (Staff schema): Creates a new Employees object populated with the employee's name, job role, department, email, employment type, start date, mobile number, and mobile number ownership, setting Status to Active
@@ -33,6 +33,7 @@ flowchart TD
     G3 --> I["Confluence Staff Contacts<br/>& Assets Registry Updated"]
     H3 --> J["Assets Active & Auditable"]
 
+### Workflow - Offboarding
 When an offboarding task transitions from To Do or In Progress to Offboarded (project = DEMOOPS), a JSM automation rule (Assets Automation - Offboarding) checks whether the leaving employee field (customfield_12234) is populated and then updates both schemas:
 
 Deactivate Employee Record (Staff schema): 
