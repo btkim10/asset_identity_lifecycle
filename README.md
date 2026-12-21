@@ -39,10 +39,10 @@ flowchart TD
 ### Workflow - Offboarding
 When an offboarding task transitions from `To Do` or `In Progress` to `Offboarded`, a JSM automation rule (Assets Automation - Offboarding) checks whether the leaving employee field `(customfield_12234)` is populated and then updates both schemas:
 
-**Deactivate Employee Record (Staff schema):**
+1. **Deactivate Employee Record (Staff schema):**
 Queries Key = "{{issue.customfield_12234.key}}", sets `Status` to `Inactive`, and populates End Date from the ticket (customfield_12150).
 
-**Reclaim Assigned Assets (Asset Registry schema):** Branches across four object types assigned to that employee key:
+2. **Reclaim Assigned Assets (Asset Registry schema):** Branches across four object types assigned to that employee key:
 
 Laptops: Reads existing Assignment History, prepends {{today()}} - {{Name}} - , clears Assigned to, and sets Asset Status to Unassigned.
 
@@ -55,6 +55,17 @@ Phones (Phone): Clears Assigned to and sets Status to Unassigned.
 (If the leaving employee field is empty, the rule skips all asset updates and logs a diagnostic message to the audit log.)
 
 ```mermaid
+%%{init: {
+  'theme': 'base',
+  'themeVariables': {
+    'fontFamily': 'system-ui, -apple-system, sans-serif',
+    'lineColor': '#64748b',
+    'edgeLabelBackground': '#ffffff',
+    'clusterBkg': '#f8fafc',
+    'clusterBorder': '#cbd5e1'
+  },
+  'flowchart': { 'curve': 'basis', 'nodeSpacing': 40, 'rankSpacing': 50 }
+}}%%
 flowchart TD
     A["Offboarding Task Created<br/><i>Select Employee &amp; Employment End Date</i>"] -->|"Upstream Jira Automation"| B["Offboarding Subtasks Generated<br/><i>Hardware Return &amp; Account Revocation</i>"]
     B --> C["Complete Collection &amp; Deactivation Subtasks"]
