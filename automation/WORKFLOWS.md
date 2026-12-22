@@ -1,5 +1,5 @@
 ### Workflow - Onboarding
-When an onboarding task transitions from To Do or In Progress to Onboarded, a JSM automation rule (Assets Automation - Onboarding) executes the following updates across both schemas:
+When an onboarding task transitions from `To Do` or `In Progress` to `Onboarded`, a JSM automation rule (Assets Automation - Onboarding) executes the following updates across both schemas:
 
 1. **Create Employee Record (Staff schema):** Creates a new Employees object populated with the employee's name, job role, department, email, employment type, start date, mobile number, and mobile number ownership, setting `Status` to `Active`
 
