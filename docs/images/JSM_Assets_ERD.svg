@@ -1,0 +1,182 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1450" height="790" viewBox="0 0 1450 790" role="img" aria-labelledby="diagram-title diagram-desc"><title id="diagram-title">Jira Service Management (JSM) Assets — Relational Data Model</title><desc id="diagram-desc">Employees has one-to-many object references to laptops, access cards, lockers and phones.</desc><style>text{font-family:"Google Sans Flex","Google Sans","Segoe UI",Arial,sans-serif}</style>
+<rect x="0" y="0" width="1450" height="790" rx="0" fill="#ffffff" stroke="none" stroke-width="1"/>
+<text x="28" y="43" font-size="26" font-weight="600" fill="#1f1f1f" text-anchor="start">Jira Service Management (JSM) Assets — Relational Data Model</text>
+<text x="28" y="70" font-size="14" font-weight="400" fill="#57595d" text-anchor="start">Relational data model (ERD) · Identity &amp; asset lifecycle schemas · Cross-schema references · Atlassian Assets (CMDB)</text>
+<rect x="28" y="98" width="420" height="622" rx="18" fill="#f8f8f8" stroke="#dcdcdf" stroke-width="1.2"/>
+<text x="44" y="120" font-size="14" font-weight="600" fill="#57595d" text-anchor="start">Staff Schema</text>
+<rect x="536" y="98" width="886" height="622" rx="18" fill="#f8f8f8" stroke="#dcdcdf" stroke-width="1.2"/>
+<text x="552" y="120" font-size="14" font-weight="600" fill="#57595d" text-anchor="start">Asset Registry Schema</text>
+<path d="M428 255 H477 Q485 255 485 263 V450 Q485 458 493 458 H978" fill="none" stroke="#57595d" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M978 279 V637" fill="none" stroke="#57595d" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M920 279 H1036 M920 637 H1036" fill="none" stroke="#57595d" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M436 248 V262 M442 248 V262" fill="none" stroke="#57595d" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="451" y="245" font-size="12" font-weight="600" fill="#57595d" text-anchor="start">1</text>
+<path d="M930 279 L920 272 M930 279 L920 286" fill="none" stroke="#57595d" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="942" cy="279" r="4.5" fill="#fff" stroke="#57595d" stroke-width="1.6"/>
+<path d="M1026 279 L1036 272 M1026 279 L1036 286" fill="none" stroke="#57595d" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1014" cy="279" r="4.5" fill="#fff" stroke="#57595d" stroke-width="1.6"/>
+<path d="M930 637 L920 630 M930 637 L920 644" fill="none" stroke="#57595d" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="942" cy="637" r="4.5" fill="#fff" stroke="#57595d" stroke-width="1.6"/>
+<path d="M1026 637 L1036 630 M1026 637 L1036 644" fill="none" stroke="#57595d" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1014" cy="637" r="4.5" fill="#fff" stroke="#57595d" stroke-width="1.6"/>
+<rect x="590" y="442" width="289" height="30" rx="15" fill="#ffffff" stroke="#dcdcdf" stroke-width="1"/>
+<text x="734.5" y="461" font-size="13" font-weight="500" fill="#1f1f1f" text-anchor="middle">1 : N object references · Assigned to</text>
+<defs><clipPath id="employees-clip"><rect x="48" y="192" width="380" height="420" rx="14"/></clipPath></defs>
+<g clip-path="url(#employees-clip)">
+<rect x="48" y="192" width="380" height="420" rx="0" fill="#ffffff" stroke="none" stroke-width="1"/>
+<rect x="48" y="192" width="380" height="46" rx="0" fill="#dcf1ff" stroke="none" stroke-width="1"/>
+<text x="64" y="221" font-size="17" font-weight="600" fill="#1f1f1f" text-anchor="start">Employees</text>
+<rect x="308" y="204" width="108" height="22" rx="11" fill="#ffffff" stroke="#dcdcdf" stroke-width="0.8"/>
+<text x="362" y="219" font-size="11.5" font-weight="500" fill="#57595d" text-anchor="middle">Object Type: 13</text>
+<rect x="48" y="238" width="380" height="34" rx="0" fill="#fffaf0" stroke="none" stroke-width="1"/>
+<path d="M48 238 L428 238" fill="none" stroke="#dcdcdf" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="62" y="260" font-size="13.3" font-weight="600" fill="#1f1f1f" text-anchor="start">Key</text>
+<rect x="98" y="245" width="28" height="20" rx="10" fill="#f8edcf" stroke="none" stroke-width="1"/><text x="112" y="259" font-size="11" font-weight="600" fill="#705710" text-anchor="middle">PK</text>
+<text x="414" y="260" font-size="13" font-weight="400" fill="#57595d" text-anchor="end">EMP-xxxx</text>
+<path d="M48 272 L428 272" fill="none" stroke="#dcdcdf" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="62" y="294" font-size="13.3" font-weight="400" fill="#1f1f1f" text-anchor="start">Name</text>
+<text x="414" y="294" font-size="13" font-weight="400" fill="#57595d" text-anchor="end">Full Name</text>
+<path d="M48 306 L428 306" fill="none" stroke="#dcdcdf" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="62" y="328" font-size="13.3" font-weight="400" fill="#1f1f1f" text-anchor="start">Job Role</text>
+<text x="414" y="328" font-size="13" font-weight="400" fill="#57595d" text-anchor="end">Ref: Job Roles</text>
+<path d="M48 340 L428 340" fill="none" stroke="#dcdcdf" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="62" y="362" font-size="13.3" font-weight="400" fill="#1f1f1f" text-anchor="start">Department</text>
+<text x="414" y="362" font-size="13" font-weight="400" fill="#57595d" text-anchor="end">Ref: Departments</text>
+<path d="M48 374 L428 374" fill="none" stroke="#dcdcdf" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="62" y="396" font-size="13.3" font-weight="400" fill="#1f1f1f" text-anchor="start">Email</text>
+<text x="414" y="396" font-size="13" font-weight="400" fill="#57595d" text-anchor="end">Text / Email</text>
+<path d="M48 408 L428 408" fill="none" stroke="#dcdcdf" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="62" y="430" font-size="13.3" font-weight="400" fill="#1f1f1f" text-anchor="start">Employment Type</text>
+<text x="414" y="430" font-size="13" font-weight="400" fill="#57595d" text-anchor="end">Full-time / Contractor</text>
+<path d="M48 442 L428 442" fill="none" stroke="#dcdcdf" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="62" y="464" font-size="13.3" font-weight="400" fill="#1f1f1f" text-anchor="start">Start Date</text>
+<text x="414" y="464" font-size="13" font-weight="400" fill="#57595d" text-anchor="end">Date</text>
+<path d="M48 476 L428 476" fill="none" stroke="#dcdcdf" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="62" y="498" font-size="13.3" font-weight="400" fill="#1f1f1f" text-anchor="start">End Date</text>
+<text x="414" y="498" font-size="13" font-weight="400" fill="#57595d" text-anchor="end">Offboarding</text>
+<path d="M48 510 L428 510" fill="none" stroke="#dcdcdf" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="62" y="532" font-size="13.3" font-weight="400" fill="#1f1f1f" text-anchor="start">Mobile</text>
+<text x="414" y="532" font-size="13" font-weight="400" fill="#57595d" text-anchor="end">Short Text</text>
+<path d="M48 544 L428 544" fill="none" stroke="#dcdcdf" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="62" y="566" font-size="13.3" font-weight="400" fill="#1f1f1f" text-anchor="start">Mobile Number Ownership</text>
+<text x="414" y="566" font-size="13" font-weight="400" fill="#57595d" text-anchor="end">Select List</text>
+<path d="M48 578 L428 578" fill="none" stroke="#dcdcdf" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="62" y="600" font-size="13.3" font-weight="400" fill="#1f1f1f" text-anchor="start">Status</text>
+<text x="414" y="600" font-size="13" font-weight="400" fill="#57595d" text-anchor="end">Active / Inactive</text>
+</g>
+<rect x="48" y="192" width="380" height="420" rx="14" fill="none" stroke="#dcdcdf" stroke-width="1.2"/>
+<defs><clipPath id="laptops-clip"><rect x="556" y="148" width="364" height="250" rx="14"/></clipPath></defs>
+<g clip-path="url(#laptops-clip)">
+<rect x="556" y="148" width="364" height="250" rx="0" fill="#ffffff" stroke="none" stroke-width="1"/>
+<rect x="556" y="148" width="364" height="46" rx="0" fill="#eeecff" stroke="none" stroke-width="1"/>
+<text x="572" y="177" font-size="17" font-weight="600" fill="#1f1f1f" text-anchor="start">Laptops</text>
+<rect x="800" y="160" width="108" height="22" rx="11" fill="#ffffff" stroke="#dcdcdf" stroke-width="0.8"/>
+<text x="854" y="175" font-size="11.5" font-weight="500" fill="#57595d" text-anchor="middle">Object Type: 67</text>
+<rect x="556" y="194" width="364" height="34" rx="0" fill="#fffaf0" stroke="none" stroke-width="1"/>
+<path d="M556 194 L920 194" fill="none" stroke="#dcdcdf" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="570" y="216" font-size="13.3" font-weight="600" fill="#1f1f1f" text-anchor="start">Key</text>
+<rect x="606" y="201" width="28" height="20" rx="10" fill="#f8edcf" stroke="none" stroke-width="1"/><text x="620" y="215" font-size="11" font-weight="600" fill="#705710" text-anchor="middle">PK</text>
+<text x="906" y="216" font-size="13" font-weight="400" fill="#57595d" text-anchor="end">VL-LT-xxxx</text>
+<path d="M556 228 L920 228" fill="none" stroke="#dcdcdf" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="570" y="250" font-size="13.3" font-weight="400" fill="#1f1f1f" text-anchor="start">Model / Specs</text>
+<text x="906" y="250" font-size="13" font-weight="400" fill="#57595d" text-anchor="end">Text</text>
+<rect x="556" y="262" width="364" height="34" rx="0" fill="#effaf7" stroke="none" stroke-width="1"/>
+<path d="M556 262 L920 262" fill="none" stroke="#dcdcdf" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="570" y="284" font-size="13.3" font-weight="600" fill="#1f1f1f" text-anchor="start">Assigned to</text>
+<rect x="656" y="269" width="35" height="20" rx="10" fill="#daf5f0" stroke="none" stroke-width="1"/><text x="673.5" y="283" font-size="11" font-weight="600" fill="#126d61" text-anchor="middle">FK</text>
+<text x="906" y="284" font-size="13" font-weight="400" fill="#57595d" text-anchor="end">Ref: Employees.Key</text>
+<path d="M556 296 L920 296" fill="none" stroke="#dcdcdf" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="570" y="318" font-size="13.3" font-weight="400" fill="#1f1f1f" text-anchor="start">Asset Status</text>
+<text x="906" y="318" font-size="13" font-weight="400" fill="#57595d" text-anchor="end">Assigned / Unassigned</text>
+<path d="M556 330 L920 330" fill="none" stroke="#dcdcdf" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="570" y="352" font-size="13.3" font-weight="400" fill="#1f1f1f" text-anchor="start">Atlassian Account ID</text>
+<text x="906" y="352" font-size="13" font-weight="400" fill="#57595d" text-anchor="end">Text</text>
+<path d="M556 364 L920 364" fill="none" stroke="#dcdcdf" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="570" y="386" font-size="13.3" font-weight="400" fill="#1f1f1f" text-anchor="start">Assignment History</text>
+<text x="906" y="386" font-size="13" font-weight="400" fill="#57595d" text-anchor="end">Audit Log</text>
+</g>
+<rect x="556" y="148" width="364" height="250" rx="14" fill="none" stroke="#dcdcdf" stroke-width="1.2"/>
+<defs><clipPath id="accesscards-clip"><rect x="1036" y="148" width="366" height="182" rx="14"/></clipPath></defs>
+<g clip-path="url(#accesscards-clip)">
+<rect x="1036" y="148" width="366" height="182" rx="0" fill="#ffffff" stroke="none" stroke-width="1"/>
+<rect x="1036" y="148" width="366" height="46" rx="0" fill="#eeecff" stroke="none" stroke-width="1"/>
+<text x="1052" y="177" font-size="17" font-weight="600" fill="#1f1f1f" text-anchor="start">Access Cards</text>
+<rect x="1282" y="160" width="108" height="22" rx="11" fill="#ffffff" stroke="#dcdcdf" stroke-width="0.8"/>
+<text x="1336" y="175" font-size="11.5" font-weight="500" fill="#57595d" text-anchor="middle">Object Type: 184</text>
+<rect x="1036" y="194" width="366" height="34" rx="0" fill="#fffaf0" stroke="none" stroke-width="1"/>
+<path d="M1036 194 L1402 194" fill="none" stroke="#dcdcdf" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1050" y="216" font-size="13.3" font-weight="600" fill="#1f1f1f" text-anchor="start">Key</text>
+<rect x="1086" y="201" width="28" height="20" rx="10" fill="#f8edcf" stroke="none" stroke-width="1"/><text x="1100" y="215" font-size="11" font-weight="600" fill="#705710" text-anchor="middle">PK</text>
+<text x="1388" y="216" font-size="13" font-weight="400" fill="#57595d" text-anchor="end">ACC-xxxx</text>
+<path d="M1036 228 L1402 228" fill="none" stroke="#dcdcdf" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1050" y="250" font-size="13.3" font-weight="400" fill="#1f1f1f" text-anchor="start">Card Number</text>
+<text x="1388" y="250" font-size="13" font-weight="400" fill="#57595d" text-anchor="end">Text</text>
+<rect x="1036" y="262" width="366" height="34" rx="0" fill="#effaf7" stroke="none" stroke-width="1"/>
+<path d="M1036 262 L1402 262" fill="none" stroke="#dcdcdf" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1050" y="284" font-size="13.3" font-weight="600" fill="#1f1f1f" text-anchor="start">assigned_to</text>
+<rect x="1136" y="269" width="36" height="20" rx="10" fill="#daf5f0" stroke="none" stroke-width="1"/><text x="1154" y="283" font-size="11" font-weight="600" fill="#126d61" text-anchor="middle">FK</text>
+<text x="1388" y="284" font-size="13" font-weight="400" fill="#57595d" text-anchor="end">Ref: Employees.Key</text>
+<path d="M1036 296 L1402 296" fill="none" stroke="#dcdcdf" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1050" y="318" font-size="13.3" font-weight="400" fill="#1f1f1f" text-anchor="start">status</text>
+<text x="1388" y="318" font-size="13" font-weight="400" fill="#57595d" text-anchor="end">In Use / Available</text>
+</g>
+<rect x="1036" y="148" width="366" height="182" rx="14" fill="none" stroke="#dcdcdf" stroke-width="1.2"/>
+<defs><clipPath id="lockers-clip"><rect x="556" y="506" width="364" height="182" rx="14"/></clipPath></defs>
+<g clip-path="url(#lockers-clip)">
+<rect x="556" y="506" width="364" height="182" rx="0" fill="#ffffff" stroke="none" stroke-width="1"/>
+<rect x="556" y="506" width="364" height="46" rx="0" fill="#eeecff" stroke="none" stroke-width="1"/>
+<text x="572" y="535" font-size="17" font-weight="600" fill="#1f1f1f" text-anchor="start">Lockers</text>
+<rect x="800" y="518" width="108" height="22" rx="11" fill="#ffffff" stroke="#dcdcdf" stroke-width="0.8"/>
+<text x="854" y="533" font-size="11.5" font-weight="500" fill="#57595d" text-anchor="middle">Object Type: 217</text>
+<rect x="556" y="552" width="364" height="34" rx="0" fill="#fffaf0" stroke="none" stroke-width="1"/>
+<path d="M556 552 L920 552" fill="none" stroke="#dcdcdf" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="570" y="574" font-size="13.3" font-weight="600" fill="#1f1f1f" text-anchor="start">Key</text>
+<rect x="606" y="559" width="28" height="20" rx="10" fill="#f8edcf" stroke="none" stroke-width="1"/><text x="620" y="573" font-size="11" font-weight="600" fill="#705710" text-anchor="middle">PK</text>
+<text x="906" y="574" font-size="13" font-weight="400" fill="#57595d" text-anchor="end">LKR-xxxx</text>
+<path d="M556 586 L920 586" fill="none" stroke="#dcdcdf" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="570" y="608" font-size="13.3" font-weight="400" fill="#1f1f1f" text-anchor="start">Location</text>
+<text x="906" y="608" font-size="13" font-weight="400" fill="#57595d" text-anchor="end">Text</text>
+<rect x="556" y="620" width="364" height="34" rx="0" fill="#effaf7" stroke="none" stroke-width="1"/>
+<path d="M556 620 L920 620" fill="none" stroke="#dcdcdf" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="570" y="642" font-size="13.3" font-weight="600" fill="#1f1f1f" text-anchor="start">assigned_to</text>
+<rect x="656" y="627" width="36" height="20" rx="10" fill="#daf5f0" stroke="none" stroke-width="1"/><text x="674" y="641" font-size="11" font-weight="600" fill="#126d61" text-anchor="middle">FK</text>
+<text x="906" y="642" font-size="13" font-weight="400" fill="#57595d" text-anchor="end">Ref: Employees.Key</text>
+<path d="M556 654 L920 654" fill="none" stroke="#dcdcdf" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="570" y="676" font-size="13.3" font-weight="400" fill="#1f1f1f" text-anchor="start">status</text>
+<text x="906" y="676" font-size="13" font-weight="400" fill="#57595d" text-anchor="end">In Use / Available</text>
+</g>
+<rect x="556" y="506" width="364" height="182" rx="14" fill="none" stroke="#dcdcdf" stroke-width="1.2"/>
+<defs><clipPath id="phones-clip"><rect x="1036" y="506" width="366" height="182" rx="14"/></clipPath></defs>
+<g clip-path="url(#phones-clip)">
+<rect x="1036" y="506" width="366" height="182" rx="0" fill="#ffffff" stroke="none" stroke-width="1"/>
+<rect x="1036" y="506" width="366" height="46" rx="0" fill="#eeecff" stroke="none" stroke-width="1"/>
+<text x="1052" y="535" font-size="17" font-weight="600" fill="#1f1f1f" text-anchor="start">Phones</text>
+<rect x="1278" y="518" width="112" height="22" rx="11" fill="#ffffff" stroke="#dcdcdf" stroke-width="0.8"/>
+<text x="1334" y="533" font-size="11.5" font-weight="500" fill="#57595d" text-anchor="middle">Object Type: Phone</text>
+<rect x="1036" y="552" width="366" height="34" rx="0" fill="#fffaf0" stroke="none" stroke-width="1"/>
+<path d="M1036 552 L1402 552" fill="none" stroke="#dcdcdf" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1050" y="574" font-size="13.3" font-weight="600" fill="#1f1f1f" text-anchor="start">Key</text>
+<rect x="1086" y="559" width="28" height="20" rx="10" fill="#f8edcf" stroke="none" stroke-width="1"/><text x="1100" y="573" font-size="11" font-weight="600" fill="#705710" text-anchor="middle">PK</text>
+<text x="1388" y="574" font-size="13" font-weight="400" fill="#57595d" text-anchor="end">PHN-xxxx</text>
+<path d="M1036 586 L1402 586" fill="none" stroke="#dcdcdf" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1050" y="608" font-size="13.3" font-weight="400" fill="#1f1f1f" text-anchor="start">Device Name</text>
+<text x="1388" y="608" font-size="13" font-weight="400" fill="#57595d" text-anchor="end">Text</text>
+<rect x="1036" y="620" width="366" height="34" rx="0" fill="#effaf7" stroke="none" stroke-width="1"/>
+<path d="M1036 620 L1402 620" fill="none" stroke="#dcdcdf" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1050" y="642" font-size="13.3" font-weight="600" fill="#1f1f1f" text-anchor="start">Assigned to</text>
+<rect x="1136" y="627" width="35" height="20" rx="10" fill="#daf5f0" stroke="none" stroke-width="1"/><text x="1153.5" y="641" font-size="11" font-weight="600" fill="#126d61" text-anchor="middle">FK</text>
+<text x="1388" y="642" font-size="13" font-weight="400" fill="#57595d" text-anchor="end">Ref: Employees.Key</text>
+<path d="M1036 654 L1402 654" fill="none" stroke="#dcdcdf" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1050" y="676" font-size="13.3" font-weight="400" fill="#1f1f1f" text-anchor="start">Status</text>
+<text x="1388" y="676" font-size="13" font-weight="400" fill="#57595d" text-anchor="end">Assigned / Unassigned</text>
+</g>
+<rect x="1036" y="506" width="366" height="182" rx="14" fill="none" stroke="#dcdcdf" stroke-width="1.2"/>
+<rect x="28" y="746" width="32" height="21" rx="10.5" fill="#f8edcf" stroke="none" stroke-width="1"/><text x="44" y="760.5" font-size="11" font-weight="600" fill="#705710" text-anchor="middle">PK</text>
+<text x="68" y="761" font-size="12.5" font-weight="400" fill="#57595d" text-anchor="start">Primary key</text>
+<rect x="188" y="746" width="32" height="21" rx="10.5" fill="#daf5f0" stroke="none" stroke-width="1"/><text x="204" y="760.5" font-size="11" font-weight="600" fill="#126d61" text-anchor="middle">FK</text>
+<text x="228" y="761" font-size="12.5" font-weight="400" fill="#57595d" text-anchor="start">Foreign key (object reference)</text>
+<path d="M463 756.5 L510 756.5" fill="none" stroke="#57595d" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M471 750 V763 M477 750 V763 M500 756.5 L510 750 M500 756.5 L510 763" fill="none" stroke="#57595d" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="489" cy="756.5" r="4" fill="#fff" stroke="#57595d" stroke-width="1.4"/>
+<text x="520" y="761" font-size="12.5" font-weight="400" fill="#57595d" text-anchor="start">One to many (zero or more assets)</text>
+</svg>
